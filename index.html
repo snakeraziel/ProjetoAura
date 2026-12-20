@@ -709,10 +709,89 @@ function processarCicloConferencia(event) {
 }
 
 // --- UTILITÁRIOS ---
-function abrirBloco(){ document.getElementById("blocoNotas").style.display="block"; document.getElementById("areaNotas").value = localStorage.getItem("notasAura") || ""; }
+function obterBrSanitizadoNotas() {
+    const brAtivo = (brSessaoAtual || localStorage.getItem('auraBRAtivo') || "").trim();
+    if (!brAtivo) return null;
+    return {
+        brBruto: brAtivo,
+        brLimpo: brAtivo.replace(/[\.#$\/\[\]]/g, '_')
+    };
+}
+
+async function abrirBloco() {
+    const bloco = document.getElementById("blocoNotas");
+    const area = document.getElementById("areaNotas");
+    if (!bloco || !area) return;
+
+    const textoLocal = localStorage.getItem("notasAura") || "";
+    const tsLocal = Number(localStorage.getItem("notasAuraTs") || "0");
+    area.value = textoLocal;
+    bloco.style.display = "block";
+
+    if (!sessaoAuraAtiva || !brSessaoAtual) {
+        if (!garantirSessaoParaConferencia()) return;
+    }
+
+    const infoBr = obterBrSanitizadoNotas();
+    if (!infoBr || typeof db === "undefined") return;
+
+    try {
+        const snap = await db.ref(`notas_rotas_pda/${infoBr.brLimpo}`).once('value');
+        if (!snap.exists()) return;
+
+        const dados = snap.val() || {};
+        const textoNuvem = typeof dados.texto === "string" ? dados.texto : "";
+        const tsNuvem = Number(dados.atualizadoEm || 0);
+
+        if (textoNuvem && (tsNuvem > tsLocal || !textoLocal)) {
+            area.value = textoNuvem;
+            localStorage.setItem("notasAura", textoNuvem);
+            localStorage.setItem("notasAuraTs", String(tsNuvem));
+        }
+    } catch (e) {
+        console.warn("Falha ao sincronizar notas com à nuvem:", e);
+    }
+}
+
+async function salvarNotas() {
+    const area = document.getElementById("areaNotas");
+    if (!area) return;
+
+    const texto = area.value;
+    const agora = Date.now();
+
+    localStorage.setItem("notasAura", texto);
+    localStorage.setItem("notasAuraTs", String(agora));
+
+    if (!sessaoAuraAtiva || !brSessaoAtual) {
+        if (!garantirSessaoParaConferencia()) {
+            alert("Notas salvas apenas neste dispositivo.");
+            return;
+        }
+    }
+
+    const infoBr = obterBrSanitizadoNotas();
+    if (!infoBr || typeof db === "undefined") {
+        alert("Notas salvas neste dispositivo!");
+        return;
+    }
+
+    try {
+        await db.ref(`notas_rotas_pda/${infoBr.brLimpo}`).set({
+            br: infoBr.brBruto,
+            texto: texto,
+            atualizadoEm: agora
+        });
+        alert("Notas salvas no dispositivo e na nuvem");
+    } catch (e) {
+        alert("Salvo no dispositivo, mas falhou ao enviar à nuvem.");
+    }
+}
+
 function fecharBloco(){ document.getElementById("blocoNotas").style.display="none"; }
-function salvarNotas(){ localStorage.setItem("notasAura", document.getElementById("areaNotas").value); alert("Notas salvas!"); }
+
 function abrirCalculadoraAura() { const c = document.getElementById('calculadoraAura'); if (c) { c.style.display = 'flex'; document.getElementById('calcDisplay').value = ''; } }
+
 function fecharCalculadoraAura() { document.getElementById('calculadoraAura').style.display = 'none'; }
 function calcPress(val) {
     const d = document.getElementById('calcDisplay');
@@ -726,6 +805,101 @@ function calcPress(val) {
     } else d.value += val;
 }
 
+// TERREMOTO - CAOS
+let contraAtaqueAtivo = false;
+let ultimoDisparoAntiEspiao = 0;
+let intervaloDevToolsAura = null;
+let somPanicoAtivo = null;
+
+function registrarBloqueio(comando) {
+    try { console.clear(); } catch (e) {}
+    console.log("%c⚠️ ACESSO NEGADO! ⚠️", "color: red; font-size: 30px; font-weight: bold;");
+    console.log("%cTentativa de burlar o sistema via: " + comando, "color: white; background: red; padding: 5px;");
+}
+
+function dispararContraAtaque(motivo = "Atalho bloqueado") {
+    const agora = Date.now();
+    const bloqueioSessao = Number(sessionStorage.getItem("auraPanicoAte") || "0");
+
+    if (contraAtaqueAtivo || agora < bloqueioSessao || (agora - ultimoDisparoAntiEspiao) < 4000) {
+        return;
+    }
+
+    contraAtaqueAtivo = true;
+    ultimoDisparoAntiEspiao = agora;
+    sessionStorage.setItem("auraPanicoAte", String(agora + 8000));
+
+    if (intervaloDevToolsAura) {
+        clearInterval(intervaloDevToolsAura);
+        intervaloDevToolsAura = null;
+    }
+
+    registrarBloqueio(motivo);
+
+    if (!somPanicoAtivo) {
+        somPanicoAtivo = new Audio("https://github.com/snakeraziel/aulas-seas/raw/refs/heads/main/ProjetoAura.mp3");
+        somPanicoAtivo.loop = true;
+        somPanicoAtivo.volume = 1.0;
+    }
+    somPanicoAtivo.play().catch(() => {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            ctx.resume().then(() => somPanicoAtivo.play().catch(() => {}));
+        } catch (e) {}
+    });
+
+    document.body.innerHTML = `
+        <div class="super-panico" style="height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-family:'Arial Black', sans-serif; text-align:center; overflow:hidden; background:black; position:fixed; inset:0; z-index:999999;">
+            <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">⚠️ INVASOR ⚠️</h1>
+            <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">DETECTADO</h1>
+            <h2 style="font-size:1.8rem; margin:30px; background:white; color:red; padding:10px;">ESPIONAGEM BLOQUEADA</h2>
+            <div style="font-size:8rem; font-weight:900; color:white;" id="count">10</div>
+            <p style="margin-top:30px; letter-spacing:15px; font-weight:bold;">EXPULSÃO OBRIGATÓRIA</p>
+        </div>
+    `;
+
+    if (!document.getElementById('estiloContraAtaqueAura')) {
+        const style = document.createElement('style');
+        style.id = 'estiloContraAtaqueAura';
+        style.innerHTML = `
+            @keyframes terremoto { 0%{transform:translate(0,0)} 10%{transform:translate(-20px,-15px)} 25%{transform:translate(20px,20px)} 50%{transform:translate(-30px,10px)} 60%{transform:translate(0,0)} }
+            @keyframes flash { 0%{background:#f00} 50%{background:#fff} 60%{background:#000} }
+            .super-panico { animation: terremoto 0.2s infinite, flash 0.2s infinite !important; }
+        `;
+        document.head.appendChild(style);
+    }
+
+    let c = 10;
+    const t = setInterval(() => {
+        c--;
+        const el = document.getElementById('count');
+        if (el) el.innerText = c;
+        if (c <= 0) {
+            clearInterval(t);
+            try {
+                somPanicoAtivo.pause();
+                somPanicoAtivo.currentTime = 0;
+            } catch (e) {}
+            location.reload();
+        }
+    }, 1200);
+}
+
+// Detector passivo apenas após o cooldown da sessão
+intervaloDevToolsAura = setInterval(() => {
+    const agora = Date.now();
+    const bloqueioSessao = Number(sessionStorage.getItem("auraPanicoAte") || "0");
+    if (contraAtaqueAtivo || agora < bloqueioSessao) return;
+
+    const larguraDiff = Math.abs(window.outerWidth - window.innerWidth);
+    const alturaDiff = Math.abs(window.outerHeight - window.innerHeight);
+    if (larguraDiff > 280 || alturaDiff > 280) {
+        dispararContraAtaque("Janela de inspeção detectada");
+    }
+}, 2000);
+
+// --- CÂMERA ---
 document.getElementById("btnCamera").onclick = async () => {
     if (cameraAtiva) {
         mediaRecorder.stop();
@@ -734,11 +908,17 @@ document.getElementById("btnCamera").onclick = async () => {
         cameraAtiva = false;
         return;
     }
+
     const pass = prompt("AMIGO LEITURISTA, DIGITE SEU BR:");
-    if (btoa(pass || "") === "MDUwMQ==") {
+    if (pass === null) return;
+
+    if (btoa(pass) === "MDUwMQ==") {
         try {
             streamCamera = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-            const options = MediaRecorder.isTypeSupported('video/webm;codecs=h264') ? { mimeType: 'video/webm;codecs=h264' } : { mimeType: 'video/webm' };
+            const options = MediaRecorder.isTypeSupported('video/webm;codecs=h264')
+                ? { mimeType: 'video/webm;codecs=h264' }
+                : { mimeType: 'video/webm' };
+
             mediaRecorder = new MediaRecorder(streamCamera, options);
             chunks = [];
             mediaRecorder.ondataavailable = e => chunks.push(e.data);
@@ -746,17 +926,63 @@ document.getElementById("btnCamera").onclick = async () => {
                 const blob = new Blob(chunks, { type: "video/webm" });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement("a");
-                a.href = url; a.download = `Projeto_Aura_${Date.now()}.webm`; a.click();
+                a.href = url;
+                a.download = `Projeto_Aura_${Date.now()}.webm`;
+                a.click();
                 URL.revokeObjectURL(url);
             };
             mediaRecorder.start();
             document.getElementById("btnCamera").style.color = "red";
             cameraAtiva = true;
-        } catch { alert("Câmera não disponível."); }
-    } else if (pass !== null) {
-        exibirTelaManutencao();
+        } catch (e) {
+            alert("Câmera não disponível.");
+        }
+    } else {
+        dispararContraAtaque("BR inválido na câmera");
     }
 };
+
+function detectarAtalhoEspionagem(e) {
+    const tecla = (e.key || "").toLowerCase();
+    const code = e.keyCode || e.which;
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+    const ehF12 = tecla === "f12" || code === 123;
+    const ehCtrlU = ctrlOrMeta && !e.shiftKey && !e.altKey && (tecla === "u" || code === 85);
+    const ehCtrlS = ctrlOrMeta && !e.shiftKey && !e.altKey && (tecla === "s" || code === 83);
+    const ehDevToolsWin = e.ctrlKey && e.shiftKey && (["i", "j", "c"].includes(tecla) || [73, 74, 67].includes(code));
+    const ehDevToolsMac = e.metaKey && e.altKey && (["i", "j", "c"].includes(tecla) || [73, 74, 67].includes(code));
+
+    if (ehF12) return "F12 (Inspecionar)";
+    if (ehCtrlU) return "Ctrl/Cmd+U (Código Fonte)";
+    if (ehCtrlS) return "Ctrl/Cmd+S (Salvar Página)";
+    if (ehDevToolsWin || ehDevToolsMac) return `Atalho DevTools (${(tecla || code).toString().toUpperCase()})`;
+    return null;
+}
+
+window.addEventListener('keydown', function(e) {
+    const motivo = detectarAtalhoEspionagem(e);
+    if (!motivo) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dispararContraAtaque(motivo);
+}, true);
+
+document.addEventListener('contextmenu', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    console.warn("Clique direito desativado pelo Administrador.");
+}, true);
+
+// Detector passivo de DevTools acoplado (desktop)
+setInterval(() => {
+    if (contraAtaqueAtivo) return;
+    const larguraDiff = Math.abs(window.outerWidth - window.innerWidth);
+    const alturaDiff = Math.abs(window.outerHeight - window.innerHeight);
+    if (larguraDiff > 220 || alturaDiff > 220) {
+        dispararContraAtaque("Janela de inspeção detectada");
+    }
+}, 1500);
 
 function acionarUpload() {
     if (!sessaoAuraAtiva || !brSessaoAtual) { if (!garantirSessaoParaConferencia()) return; }

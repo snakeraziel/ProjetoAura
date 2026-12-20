@@ -56,7 +56,6 @@
         .info-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: .9rem; }
         .label { color: #94a3b8; }
         .val { font-weight: 700; color: #fde047; }
-        .history-item { background: #334155; padding: 10px; border-radius: 8px; margin-bottom: 6px; font-size: .8rem; display: flex; justify-content: space-between; }
         small { color: #94a3b8; display: block; margin-bottom: 5px; }
 
         .barra-conferencia {
@@ -66,10 +65,6 @@
         }
         .barra-conferencia button {
             background: none; border: none; font-size: 1.6rem; cursor: pointer; padding: 4px 10px;
-        }
-        .chiclete-ativo {
-            outline: 2px solid #22c55e;
-            box-shadow: 0 0 12px rgba(34, 197, 94, 0.35);
         }
     </style>
 </head>
@@ -97,13 +92,13 @@
                 <span id="btnCamera" style="cursor:pointer; font-size:35px;margin-right:50px;">✋</span>
                 <span id="emojiCarga" style="cursor:pointer; font-size:32px;" onclick="tentarCarregar()">🙂</span>
                 <input type="file" id="inputTxt" accept=".txt" hidden>
-                <button onclick="abrirBloco()" style="background:none; border:none; font-size:32px; cursor:pointer;margin-left:50px;">📃</button>
+                <button type="button" onclick="abrirBloco()" style="background:none; border:none; font-size:32px; cursor:pointer;margin-left:50px;">📃</button>
             </p>
         </div>
 
         <div class="search-box">
             <input id="busca" readonly placeholder="NC, NOME OU Nº DO CLIENTE" onclick="abrirTecladoAura()" oninput="verificarResetTeclado()">
-            <button class="btn-search" onclick="fecharTecladoEBuscar()">BUSCAR 🔎</button>
+            <button type="button" class="btn-search" onclick="fecharTecladoEBuscar()">BUSCAR 🔎</button>
         </div>
 
         <div id="tecladoAura">
@@ -112,20 +107,20 @@
                 <span onclick="fecharTecladoAura()" style="color:#d60606; cursor:pointer; font-weight:900; font-size:1.1em; padding: 0 10px;">Fechar</span>
             </div>
             <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
-                <button onclick="digitarTeclado('1')" class="btn-teclado">1</button>
-                <button onclick="digitarTeclado('2')" class="btn-teclado">2</button>
-                <button onclick="digitarTeclado('3')" class="btn-teclado">3</button>
-                <button onclick="digitarTeclado('4')" class="btn-teclado">4</button>
-                <button onclick="digitarTeclado('5')" class="btn-teclado">5</button>
-                <button onclick="digitarTeclado('6')" class="btn-teclado">6</button>
-                <button onclick="digitarTeclado('7')" class="btn-teclado">7</button>
-                <button onclick="digitarTeclado('8')" class="btn-teclado">8</button>
-                <button onclick="digitarTeclado('9')" class="btn-teclado">9</button>
-                <button onclick="apagarTeclado()" class="btn-teclado" style="background:#d60606;">⌫</button>
-                <button onclick="digitarTeclado('0')" class="btn-teclado">0</button>
-                <button onclick="mudarParaLetras()" class="btn-teclado" style="background:#3b82f6; font-size: 1.2em;">ABC</button>
+                <button type="button" onclick="digitarTeclado('1')" class="btn-teclado">1</button>
+                <button type="button" onclick="digitarTeclado('2')" class="btn-teclado">2</button>
+                <button type="button" onclick="digitarTeclado('3')" class="btn-teclado">3</button>
+                <button type="button" onclick="digitarTeclado('4')" class="btn-teclado">4</button>
+                <button type="button" onclick="digitarTeclado('5')" class="btn-teclado">5</button>
+                <button type="button" onclick="digitarTeclado('6')" class="btn-teclado">6</button>
+                <button type="button" onclick="digitarTeclado('7')" class="btn-teclado">7</button>
+                <button type="button" onclick="digitarTeclado('8')" class="btn-teclado">8</button>
+                <button type="button" onclick="digitarTeclado('9')" class="btn-teclado">9</button>
+                <button type="button" onclick="apagarTeclado()" class="btn-teclado" style="background:#d60606;">⌫</button>
+                <button type="button" onclick="digitarTeclado('0')" class="btn-teclado">0</button>
+                <button type="button" onclick="mudarParaLetras()" class="btn-teclado" style="background:#3b82f6; font-size: 1.2em;">ABC</button>
             </div>
-            <button onclick="fecharTecladoEBuscar()" style="width:100%; padding:10px; background:#22c55e; color:black; border:none; border-radius:8px; font-weight:900; font-size:1.2em; margin-top:10px; cursor:pointer;">BUSCAR 🔎</button>
+            <button type="button" onclick="fecharTecladoEBuscar()" style="width:100%; padding:10px; background:#22c55e; color:black; border:none; border-radius:8px; font-weight:900; font-size:1.2em; margin-top:10px; cursor:pointer;">BUSCAR 🔎</button>
         </div>
 
         <div id="calculadoraAura" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:99999; justify-content:center; align-items:center;">
@@ -136,24 +131,24 @@
                 </div>
                 <input type="text" id="calcDisplay" disabled style="width:100%; box-sizing:border-box; background:#000; color:#00ff88; font-size:28px; font-weight:bold; text-align:right; padding:15px; border:1px solid #333; border-radius:8px; margin-bottom:20px; font-family:monospace;">
                 <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:12px;">
-                    <button onclick="calcPress('C')" style="grid-column: span 2; background:#d60606; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">C</button>
-                    <button onclick="calcPress('%')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">%</button>
-                    <button onclick="calcPress('/')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">÷</button>
-                    <button onclick="calcPress('7')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">7</button>
-                    <button onclick="calcPress('8')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">8</button>
-                    <button onclick="calcPress('9')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">9</button>
-                    <button onclick="calcPress('*')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">x</button>
-                    <button onclick="calcPress('4')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">4</button>
-                    <button onclick="calcPress('5')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">5</button>
-                    <button onclick="calcPress('6')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">6</button>
-                    <button onclick="calcPress('-')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.4em; cursor:pointer;">-</button>
-                    <button onclick="calcPress('1')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">1</button>
-                    <button onclick="calcPress('2')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">2</button>
-                    <button onclick="calcPress('3')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">3</button>
-                    <button onclick="calcPress('+')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">+</button>
-                    <button onclick="calcPress('0')" style="grid-column: span 2; background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">0</button>
-                    <button onclick="calcPress('.')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.4em; cursor:pointer;">.</button>
-                    <button onclick="calcPress('=')" style="background:#b19cd9; color:#000; border:none; padding:15px; border-radius:8px; font-weight:900; font-size:1.4em; cursor:pointer; box-shadow: 0 4px 0 #7e69a0;">=</button>
+                    <button type="button" onclick="calcPress('C')" style="grid-column: span 2; background:#d60606; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">C</button>
+                    <button type="button" onclick="calcPress('%')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">%</button>
+                    <button type="button" onclick="calcPress('/')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">÷</button>
+                    <button type="button" onclick="calcPress('7')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">7</button>
+                    <button type="button" onclick="calcPress('8')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">8</button>
+                    <button type="button" onclick="calcPress('9')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">9</button>
+                    <button type="button" onclick="calcPress('*')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">x</button>
+                    <button type="button" onclick="calcPress('4')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">4</button>
+                    <button type="button" onclick="calcPress('5')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">5</button>
+                    <button type="button" onclick="calcPress('6')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">6</button>
+                    <button type="button" onclick="calcPress('-')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.4em; cursor:pointer;">-</button>
+                    <button type="button" onclick="calcPress('1')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">1</button>
+                    <button type="button" onclick="calcPress('2')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">2</button>
+                    <button type="button" onclick="calcPress('3')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">3</button>
+                    <button type="button" onclick="calcPress('+')" style="background:#222; color:#b19cd9; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">+</button>
+                    <button type="button" onclick="calcPress('0')" style="grid-column: span 2; background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.2em; cursor:pointer;">0</button>
+                    <button type="button" onclick="calcPress('.')" style="background:#333; color:#fff; border:none; padding:15px; border-radius:8px; font-weight:bold; font-size:1.4em; cursor:pointer;">.</button>
+                    <button type="button" onclick="calcPress('=')" style="background:#b19cd9; color:#000; border:none; padding:15px; border-radius:8px; font-weight:900; font-size:1.4em; cursor:pointer; box-shadow: 0 4px 0 #7e69a0;">=</button>
                 </div>
             </div>
         </div>
@@ -175,9 +170,9 @@
             <div class="info-row"><span class="label">Coordenadas:</span><span class="val" id="valCoord"></span></div>
             ---------------------------------------------------------------------<br>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; margin-bottom: 10px;">
-                <button onclick="pular(-1)" style="padding: 15px 50px; background: transparent; color: transparent; border: none; cursor: pointer;">◀◀</button>
+                <button type="button" onclick="pular(-1)" style="padding: 15px 50px; background: transparent; color: transparent; border: none; cursor: pointer;">◀◀</button>
                 <span id="valHora" style="color: #00FFFF; font-size: 1.25rem; font-weight: 500; opacity: 0.7;"></span>
-                <button onclick="pular(1)" style="padding: 15px 50px; background: transparent; color: transparent; border: none; cursor: pointer;">▶▶</button>
+                <button type="button" onclick="pular(1)" style="padding: 15px 50px; background: transparent; color: transparent; border: none; cursor: pointer;">▶▶</button>
             </div>
         </div>
 
@@ -186,7 +181,6 @@
             <input type="file" id="inputCicloConferencia" accept=".txt" style="display: none;" onchange="processarCicloConferencia(event)">
 
             <div style="text-align: center;">
-                <div id="emojiCarga" style="font-size: 1.8rem; margin-bottom: 5px; min-height: 30px;"></div>
                 <span style="color: orange; font-size: 0.75em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">
                     <span onclick="acionarUpload();" style="cursor: pointer;">Acessos</span> ao
                     <span onclick="iniciarDownload();" style="cursor: pointer;">Sistema</span>
@@ -198,7 +192,7 @@
                 <h3 style="color:#39FF14; margin-top:0; letter-spacing:1px;">COFRE EXCLUSIVO DO SEU BR</h3>
                 <p style="color:#94a3b8; font-size:0.8rem; margin-bottom:15px;">Escolha o arquivo que deseja resgatar:</p>
                 <div id="lista-arquivos-cofre" style="max-height:250px; overflow-y:auto; margin-bottom:15px; text-align:left;"></div>
-                <button onclick="fecharModalDownloads()" style="background:transparent; color:#ef4444; border:1px solid #ef4444; padding:8px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">FECHAR COFRE ❌</button>
+                <button type="button" onclick="fecharModalDownloads()" style="background:transparent; color:#ef4444; border:1px solid #ef4444; padding:8px 20px; border-radius:5px; cursor:pointer; font-weight:bold;">FECHAR COFRE ❌</button>
             </div>
         </div>
         <p style="text-align:center; font-size: 0.9rem; color:#475569; margin-top: 30px;">© Todos os direitos reservados! RIO 2021</p>
@@ -210,8 +204,8 @@
         <h3 style="color:#3b82f6;margin-bottom:10px;">📃 BLOCO DE NOTAS ✍</h3>
         <textarea id="areaNotas" style="width:100%;height:300px;background:#020617;color:#fff;border:1px solid #334155;border-radius:10px;padding:10px;font-size:20px;"></textarea>
         <div style="margin-top:10px;display:flex;gap:10px;">
-            <button class="btn btn-apply" onclick="salvarNotas()">💾 SALVAR</button>
-            <button class="btn btn-search" onclick="fecharBloco()">FECHAR</button>
+            <button type="button" class="btn btn-apply" onclick="salvarNotas()">💾 SALVAR</button>
+            <button type="button" class="btn btn-search" onclick="fecharBloco()">FECHAR</button>
         </div>
     </div>
 </div>
@@ -223,64 +217,25 @@
 let base = [];
 let baseConferencia = [];
 let indiceGlobal = 0;
+let indiceConferencia = 0;
+let nomeBaseConferencia = localStorage.getItem('auraCicloNome') || localStorage.getItem('auraBaseNome') || "Nenhum arquivo carregado";
 let cameraAtiva = false, streamCamera = null, mediaRecorder = null, chunks = [];
 let gravacaoAtiva = false, mediaRecorderAura, streamAura;
 let modoLetras = false;
-let chicleteFixado = false;
 
-// --- INSPIRAÇÃO ---
 const proverbios = [
-"O que prepara o seu caminho com prudência terá sucesso.<br>(Provérbios 16:3)",
-"Consagre ao Senhor tudo o que você faz, e os seus planos serão bem-sucedidos.<br>(Provérbios 16:3)",
-"A soberba precede a ruína, mas a humildade precede a honra.<br>(Provérbios 18:12)",
-"Onde não há conselhos os projetos fracassam, mas com muitos conselheiros há sucesso.<br>(Provérbios 15:22)",
-"O prudente vê a dificuldade e se prepara.<br>(Provérbios 22:3)",
-"O que domina o seu espírito é melhor do que o que conquista uma cidade.<br>(Provérbios 16:32)",
-"Os planos do diligente conduzem à fartura.<br>(Provérbios 21:5)",
-"O coração do sábio busca o conhecimento.<br>(Provérbios 18:15)",
-"A perseverança deve ter ação completa.<br>(Tiago 1:4)",
-"A disciplina, no momento, não parece motivo de alegria.<br>(Hebreus 12:11)",
-"Os que esperam no Senhor renovam as suas forças.<br>(Isaías 40:31)",
-"A sabedoria clama nas ruas.<br>(Provérbios 1:20)",
-"Aquele que perseverar até o fim será salvo.<br>(Mateus 24:13)",
-"O que anda com os sábios será sábio.<br>(Provérbios 13:20)",
-"Antes da honra vem a humildade.<br>(Provérbios 15:33)",
-"Nenhum vento ajuda quem não sabe para onde vai.<br>(Sêneca)",
-"A disciplina é a alma do sucesso.<br>(George Washington)",
-"Suportar dificuldades é parte do treinamento.<br>(Epicteto)",
-"Somos o que repetidamente fazemos.<br>(Aristóteles)",
-"Aquele que vence a si mesmo é poderoso.<br>(Lao-Tsé)",
-"Sem disciplina, não há liberdade.<br>(Aristóteles – paráfrase)",
-"O sofrimento é o preço da grandeza.<br>(Winston Churchill)",
-"A constância transforma o impossível em inevitável.<br>(Napoleão Bonaparte)",
-"O homem se mede pela resistência.<br>(Friedrich Nietzsche)",
-"Primeiro controle a si mesmo.<br>(Marco Aurélio)",
-"O hábito deve ser mais forte que a vontade.<br>(William James)",
-"Quem evita o esforço, teme o progresso.<br>(Provérbio árabe)",
-"A mente disciplinada é invencível.<br>(Estoicismo)",
-"Nada fortalece tanto quanto suportar.<br>(Sêneca)",
-"A perseverança é a mãe do êxito.<br>(Provérbio europeu)",
-"A dor é temporária; o saldo dela é permanente.<br>(Autor desconhecido)",
-"O esforço diário constrói a vitória silenciosa.<br>(Provérbio japonês)",
-"A persistência forma líderes.<br>(Tradição espartana)",
-"A excelência é um hábito.<br>(Aristóteles)",
-"Disciplina é agir apesar da vontade.<br>(Autor desconhecido)",
-"A constância vence a intensidade.<br>(Autor desconhecido)",
-"A disciplina elimina a preguiça.<br>(Autor desconhecido)",
-"Quem suporta o processo herda o resultado.<br>(Autor desconhecido)",
-"Nada cresce na distração.<br>(Autor desconhecido)",
-"A disciplina sustenta quando a vontade atrapalha.<br>(Autor desconhecido)",
-"A perseverança molda o caráter.<br>(Autor desconhecido)",
-"O esforço silencioso constrói o futuro.<br>(Autor desconhecido)",
-"O hábito correto corrige o dia ruim.<br>(Autor desconhecido)",
-"Quem aguenta o processo, aprende, e quem aprende, vence.<br>(Autor desconhecido)"
+    "O que prepara o seu caminho com prudência terá sucesso.<br>(Provérbios 16:3)",
+    "A soberba precede a ruína, mas a humildade precede a honra.<br>(Provérbios 18:12)",
+    "O prudente vê a dificuldade e se prepara.<br>(Provérbios 22:3)",
+    "A disciplina é a alma do sucesso.<br>(George Washington)",
+    "Quem aguenta o processo, aprende, e quem aprende, vence.<br>(Autor desconhecido)"
 ];
 
 function mostrarProverbio() {
     const p = proverbios[Math.floor(Math.random() * proverbios.length)];
     const msg = document.createElement('div');
     msg.style = "position:fixed; inset:0; background:rgba(0,0,0,0.95); z-index:1000000; display:flex; align-items:center; justify-content:center; padding:40px; text-align:center; flex-direction:column;";
-    msg.innerHTML = `<div style="font-size:1.5em; color:#fde047; font-weight:800; line-height:1.6; text-shadow: 0 0 15px gold;">"${p}"</div><button class="btn btn-apply" style="margin-top:40px; width:200px;" onclick="this.parentElement.remove()">FIQUEI INSPIRADO!</button>`;
+    msg.innerHTML = `<div style="font-size:1.5em; color:#fde047; font-weight:800; line-height:1.6; text-shadow: 0 0 15px gold;">"${p}"</div><button type="button" class="btn btn-apply" style="margin-top:40px; width:200px;" onclick="this.parentElement.remove()">FIQUEI INSPIRADO!</button>`;
     document.body.appendChild(msg);
 }
 
@@ -300,12 +255,68 @@ var sessaoAuraAtiva = false;
 var brSessaoAtual = "";
 var vipsOfuscados = ["MDMyMjk=", "MDkwOA==", "NTk0ODcw", "Nzc3", "OTgxOTQ4", "MTQwNw==", "NDE1Mg==", "MDg2NDIx", "MTAyMA==", "MDUwMQ==", "MDcwNw=="];
 
+// --- CHICLETE (localStorage + IndexedDB) ---
+const AURA_DB_NAME = "AuraChicleteDB";
+const AURA_STORE = "bases";
+
+function abrirAuraIDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(AURA_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+            const dbIDB = req.result;
+            if (!dbIDB.objectStoreNames.contains(AURA_STORE)) {
+                dbIDB.createObjectStore(AURA_STORE);
+            }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function salvarChiclete(chave, linhasArray) {
+    try { localStorage.setItem(chave, JSON.stringify(linhasArray)); } catch (e) {}
+    try {
+        const dbIDB = await abrirAuraIDB();
+        const tx = dbIDB.transaction(AURA_STORE, "readwrite");
+        tx.objectStore(AURA_STORE).put(linhasArray, chave);
+    } catch (e) {}
+}
+
+async function carregarChiclete(chave) {
+    try {
+        const raw = localStorage.getItem(chave);
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+    } catch (e) {}
+    try {
+        const dbIDB = await abrirAuraIDB();
+        return await new Promise((resolve) => {
+            const tx = dbIDB.transaction(AURA_STORE, "readonly");
+            const req = tx.objectStore(AURA_STORE).get(chave);
+            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
+            req.onerror = () => resolve([]);
+        });
+    } catch (e) {
+        return [];
+    }
+}
+
+async function destruirChiclete(chave) {
+    try { localStorage.removeItem(chave); } catch (e) {}
+    try {
+        const dbIDB = await abrirAuraIDB();
+        const tx = dbIDB.transaction(AURA_STORE, "readwrite");
+        tx.objectStore(AURA_STORE).delete(chave);
+    } catch (e) {}
+}
+
 function limparSessaoLocal() {
     sessaoAuraAtiva = false;
     brSessaoAtual = "";
     localStorage.removeItem('auraAuth');
     localStorage.removeItem('auraBRAtivo');
-    localStorage.removeItem('auraBaseDados');
 }
 
 function exibirTelaManutencao() {
@@ -324,13 +335,13 @@ function exibirTelaManutencao() {
                 PROJETO EM ANÁLISE SISTÊMICA
             </span>
             <p style="color:#475569; font-size: 0.8rem; margin-top: 10px;">AMIGO LEITURISTA, PROJETO EM CONSTRUÇÃO...</p>
-            <button class="btn btn-apply" onclick="mostrarProverbio()">💪 BUSCAR INSPIRAÇÃO 💪</button>
+            <button type="button" class="btn btn-apply" onclick="mostrarProverbio()">💪 BUSCAR INSPIRAÇÃO 💪</button>
             <br>
             <div style="background:#1e293b; padding:20px; border-radius:12px; margin-top:20px; border:1px solid #334155; width:100%; box-sizing:border-box;">
                 <input type="file" id="inputWebm" accept="video/webm" style="display:none">
-                <button onclick="document.getElementById('inputWebm').click()" style="width:100%; padding:10px; margin-bottom:10px; cursor:pointer;">📁 SELECIONAR VÍDEO</button>
-                <button id="btnConverter" onclick="iniciarConversao()" style="width:100%; padding:12px; background:#3b82f6; color:white; font-weight:bold; border:none; border-radius:8px; cursor:pointer;">CONVERTER</button>
-                <button onclick="sairDoSistema()" style="margin-top:30px; cursor:pointer; background:transparent; color:#475569; border:1px solid #475569; padding:5px 15px; border-radius:5px;">🚪 SAÍDA 🏃‍♂️</button>
+                <button type="button" onclick="document.getElementById('inputWebm').click()" style="width:100%; padding:10px; margin-bottom:10px; cursor:pointer;">📁 SELECIONAR VÍDEO</button>
+                <button type="button" id="btnConverter" onclick="iniciarConversao()" style="width:100%; padding:12px; background:#3b82f6; color:white; font-weight:bold; border:none; border-radius:8px; cursor:pointer;">CONVERTER</button>
+                <button type="button" onclick="sairDoSistema()" style="margin-top:30px; cursor:pointer; background:transparent; color:#475569; border:1px solid #475569; padding:5px 15px; border-radius:5px;">🚪 SAÍDA 🏃‍♂️</button>
             </div>
         </div>
     `;
@@ -378,8 +389,7 @@ function acessarProjeto() {
         document.getElementById('capa-secreta').style.display = "none";
         document.getElementById('projeto-aura-content').style.display = "block";
         document.body.style.backgroundColor = "#0f172a";
-        const baseSalva = localStorage.getItem('auraBaseDados');
-        if (baseSalva) { base = JSON.parse(baseSalva); document.getElementById('emojiCarga').innerText = "😎"; }
+        if (base.length) document.getElementById('emojiCarga').innerText = "😎";
         return;
     }
     const senha = prompt("AMIGO LEITURISTA, DIGITE O SEU BR:");
@@ -448,139 +458,75 @@ function preencherPainel(p) {
     document.getElementById("painelCliente").dataset.nc = nc;
 }
 
-// 1. PERSISTÊNCIA EM 2 CAMADAS (localStorage + IndexedDB)
-const AURA_DB_NAME = "AuraChicleteDB";
-const AURA_STORE = "bases";
-
-function abrirAuraIDB() {
-    return new Promise((resolve, reject) => {
-        const req = indexedDB.open(AURA_DB_NAME, 1);
-        req.onupgradeneeded = () => {
-            const dbIDB = req.result;
-            if (!dbIDB.objectStoreNames.contains(AURA_STORE)) {
-                dbIDB.createObjectStore(AURA_STORE);
-            }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-    });
+// --- CARREGAMENTO ÚNICO DO INPUT TXT (SEM DUPLICIDADE) ---
+function tentarCarregar() {
+    const input = document.getElementById('inputTxt');
+    if (!input) return;
+    input.value = '';
+    input.click();
 }
 
-async function salvarChiclete(chave, linhasArray) {
-    const payload = JSON.stringify(linhasArray);
-    try { localStorage.setItem(chave, payload); } catch (e) {}
-    try {
-        const dbIDB = await abrirAuraIDB();
-        const tx = dbIDB.transaction(AURA_STORE, "readwrite");
-        tx.objectStore(AURA_STORE).put(linhasArray, chave);
-    } catch (e) {}
-}
+(function bindInputTxtUnico() {
+    const inputEl = document.getElementById('inputTxt');
+    if (!inputEl) return;
+    const clone = inputEl.cloneNode(true);
+    inputEl.parentNode.replaceChild(clone, inputEl);
 
-async function carregarChiclete(chave) {
-    try {
-        const raw = localStorage.getItem(chave);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
-    } catch (e) {}
-    try {
-        const dbIDB = await abrirAuraIDB();
-        return await new Promise((resolve) => {
-            const tx = dbIDB.transaction(AURA_STORE, "readonly");
-            const req = tx.objectStore(AURA_STORE).get(chave);
-            req.onsuccess = () => resolve(Array.isArray(req.result) ? req.result : []);
-            req.onerror = () => resolve([]);
-        });
-    } catch (e) {
-        return [];
-    }
-}
+    let processandoTrocaTxt = false;
 
-async function destruirChiclete(chave) {
-    try { localStorage.removeItem(chave); } catch (e) {}
-    try {
-        const dbIDB = await abrirAuraIDB();
-        const tx = dbIDB.transaction(AURA_STORE, "readwrite");
-        tx.objectStore(AURA_STORE).delete(chave);
-    } catch (e) {}
-}
+    clone.addEventListener('change', async function(event) {
+        if (processandoTrocaTxt) return;
+        const arquivo = event.target.files && event.target.files[0];
+        if (!arquivo) return;
 
-// 2. SESSÃO SEPARADA DO CHICLETE (nunca mata o arquivo em F5, saída ou falha de login)
-function limparSessaoLocal() {
-    sessaoAuraAtiva = false;
-    brSessaoAtual = "";
-    localStorage.removeItem('auraAuth');
-    localStorage.removeItem('auraBRAtivo');
-}
-
-// 3. TROCA DE ARQUIVO: só apaga o chiclete se errar a senha na troca
-document.getElementById('inputTxt').addEventListener('change', async function(event) {
-    const arquivo = event.target.files[0];
-    if (!arquivo) return;
-    const senha = prompt("DIGITE SEU BR PARA ATIVAR A AURA:");
-    const valido = validarBR(senha);
-
-    if (!valido) {
-        event.target.value = "";
-        base = [];
-        await destruirChiclete('auraBaseDados');
-        expulsarParaManutencao();
-        return;
-    }
-
-    document.getElementById('emojiCarga').innerText = "😎";
-    sessaoAuraAtiva = true;
-    brSessaoAtual = valido;
-    localStorage.setItem('auraAuth', 'true');
-    localStorage.setItem('auraBRAtivo', valido);
-
-    const reader = new FileReader();
-    reader.onload = async function(ev) {
-        const linhas = ev.target.result.split(/\r?\n/).filter(l => l.includes(';'));
-        base = linhas;
-        indiceGlobal = 0;
-        await salvarChiclete('auraBaseDados', base);
-        mostrarAlertaAura(base.length);
-    };
-    reader.readAsText(arquivo, "UTF-8");
-});
-
-// 4. RESTAURAÇÃO NO BOOT (sobrevive a reload, fechar navegador e reiniciar)
-async function restaurarChicleteNoBoot() {
-    base = await carregarChiclete('auraBaseDados');
-    baseConferencia = await carregarChiclete('auraCicloDados');
-    if (base.length) {
+        processandoTrocaTxt = true;
         const el = document.getElementById('emojiCarga');
-        if (el) el.innerText = "😎";
-    }
-    if (localStorage.getItem('auraAuth') === 'true') {
-        sessaoAuraAtiva = true;
-        brSessaoAtual = localStorage.getItem('auraBRAtivo') || "";
-        document.getElementById('capa-secreta').style.display = "none";
-        document.getElementById('projeto-aura-content').style.display = "block";
-        document.body.style.backgroundColor = "#0f172a";
-    }
-}
-window.addEventListener('DOMContentLoaded', () => { restaurarChicleteNoBoot(); });
 
-function abrirBloco(){ document.getElementById("blocoNotas").style.display="block"; document.getElementById("areaNotas").value = localStorage.getItem("notasAura") || ""; }
-function fecharBloco(){ document.getElementById("blocoNotas").style.display="none"; }
-function salvarNotas(){ localStorage.setItem("notasAura", document.getElementById("areaNotas").value); alert("Notas salvas!"); }
-function abrirCalculadoraAura() { const c = document.getElementById('calculadoraAura'); if (c) { c.style.display = 'flex'; document.getElementById('calcDisplay').value = ''; } }
-function fecharCalculadoraAura() { document.getElementById('calculadoraAura').style.display = 'none'; }
-function calcPress(val) {
-    const d = document.getElementById('calcDisplay');
-    if (d.value === 'Erro') d.value = '';
-    if (val === 'C') d.value = '';
-    else if (val === '=') {
         try {
-            let e = d.value.replace(/x/g,'*').replace(/÷/g,'/').replace(/(\d+(\.\d+)?)\s*\+\s*(\d+(\.\d+)?)%/g,"($1*(1+$3/100))").replace(/(\d+(\.\d+)?)\s*\-\s*(\d+(\.\d+)?)%/g,"($1*(1-$3/100))").replace(/%/g,"/100");
-            d.value = parseFloat(eval(e).toFixed(6));
-        } catch { d.value = 'Erro'; }
-    } else d.value += val;
+            const senha = prompt("DIGITE SEU BR PARA ATIVAR A AURA:");
+            const valido = validarBR(senha);
+
+            if (!valido) {
+                limparSessaoLocal();
+                base = [];
+                await destruirChiclete('auraBaseDados');
+                event.target.value = "";
+                if (el) el.innerText = "😳";
+                setTimeout(exibirTelaManutencao, 900);
+                return;
+            }
+
+            if (el) el.innerText = "😎";
+            sessaoAuraAtiva = true;
+            brSessaoAtual = valido;
+            localStorage.setItem('auraAuth', 'true');
+            localStorage.setItem('auraBRAtivo', valido);
+            try { localStorage.setItem('auraBaseNome', arquivo.name); } catch (e) {}
+
+            const reader = new FileReader();
+            reader.onload = async function(ev) {
+                const linhas = ev.target.result.split(/\r?\n/).filter(l => l.includes(';'));
+                base = linhas;
+                indiceGlobal = 0;
+                await salvarChiclete('auraBaseDados', base);
+                mostrarAlertaAura(base.length);
+            };
+            reader.readAsText(arquivo, "UTF-8");
+        } finally {
+            processandoTrocaTxt = false;
+        }
+    });
+})();
+
+function mostrarAlertaAura(quantidade) {
+    const toast = document.createElement('div');
+    toast.style.cssText = "position:fixed; top:20px; left:50%; transform:translateX(-50%); width:85%; max-width:340px; background:#0f172a; border:2px solid #39FF14; color:white; padding:15px 10px; border-radius:8px; z-index:999999; text-align:center; box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); font-family:monospace; font-size:1rem;";
+    toast.innerHTML = "AURA ATIVADA A TODO VAPOR 😎<br>LISTA CARREGADA COM<br><b style='color:#39FF14; font-size:1.4rem;'>" + quantidade + "</b> CLIENTES";
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 5000);
 }
 
+// --- CONFERÊNCIA MANUAL ---
 function garantirSessaoParaConferencia() {
     const brSalvo = localStorage.getItem('auraBRAtivo');
     if (sessaoAuraAtiva && brSessaoAtual) return true;
@@ -589,18 +535,15 @@ function garantirSessaoParaConferencia() {
         brSessaoAtual = brSalvo;
         return true;
     }
-    const senha = prompt("DIGITE SEU BR PARA ACESSAR A CONFERÊNCIA MANUAL:");
+    const senha = prompt("DIGITE SEU BR PARA A CONFERÊNCIA MANUAL:");
     if (senha === null) return false;
     const valido = validarBR(senha);
-    if (!valido) {
-        expulsarParaManutencao();
-        return false;
-    }
+    if (!valido) { expulsarParaManutencao(); return false; }
     sessaoAuraAtiva = true;
     brSessaoAtual = valido;
     localStorage.setItem('auraAuth', 'true');
     localStorage.setItem('auraBRAtivo', valido);
-    document.getElementById('emojiCarga').innerText = "😎";
+    if (base.length) document.getElementById('emojiCarga').innerText = "😎";
     return true;
 }
 
@@ -616,18 +559,11 @@ function formatarLinhaColorida(linhaBruta) {
     return p.join(';');
 }
 
-// INÍCIO DA CONFERÊNCIA MANUAL
-
-let indiceConferencia = 0;
-let nomeBaseConferencia = localStorage.getItem('auraCicloNome') || localStorage.getItem('auraBaseNome') || "Nenhum arquivo carregado";
-
 async function salvarCicloChiclete(nomeArquivo, linhasArray) {
     nomeBaseConferencia = nomeArquivo || "ciclo.txt";
     baseConferencia = linhasArray;
     try { localStorage.setItem('auraCicloNome', nomeBaseConferencia); } catch (e) {}
-    if (typeof salvarChiclete === "function") {
-        await salvarChiclete('auraCicloDados', linhasArray);
-    }
+    await salvarChiclete('auraCicloDados', linhasArray);
 }
 
 function fecharConferenciaManual() {
@@ -670,9 +606,7 @@ function renderizarConteudoConferencia() {
     if (!corpo) return;
 
     const nomeExibido = localStorage.getItem('auraCicloNome') || localStorage.getItem('auraBaseNome') || nomeBaseConferencia;
-    if (subtitulo) {
-        subtitulo.innerText = `📄 ${nomeExibido}`;
-    }
+    if (subtitulo) subtitulo.innerText = `${nomeExibido}`;
 
     if (!baseConferencia.length) {
         corpo.innerHTML = `<div style="color:#94a3b8;">Nenhum cliente carregado. Toque em 📂 para fixar um arquivo.</div>`;
@@ -686,13 +620,13 @@ function renderizarConteudoConferencia() {
 
     corpo.innerHTML = `
         <div style="color:#e2e8f0; font-size:0.8rem; margin-bottom:8px; line-height:1.5; border-bottom:1px solid #1e293b; padding-bottom:6px;">
-    Medidor: <span style="color:orange; font-weight:bold;">${res.uc}</span> <br>
-    Cliente: <span style="color:orange; font-weight:bold;">${res.nc}</span> <br>
-    Leitura Anterior: <span style="color:yellow; font-weight:bold;">${res.leituraAnt}</span> ·
-    Consumo Anterior: <span style="color:lime; font-weight:bold;">${res.media}</span> <br>
-    Consumo GD Anterior: <span style="color:lime; font-weight:bold;">${res.consumoGd}</span> ·
-    Produção GD Anterior: <span style="color:lime; font-weight:bold;">${res.producaoGd}</span>
-</div>
+            Medidor: <span style="color:orange; font-weight:bold;">${res.uc}</span> <br>
+            Cliente: <span style="color:orange; font-weight:bold;">${res.nc}</span> <br>
+            Leitura Anterior: <span style="color:yellow; font-weight:bold;">${res.leituraAnt}</span> <br>
+            Consumo Anterior: <span style="color:lime; font-weight:bold;">${res.media}</span> <br>
+            Consumo GD Anterior: <span style="color:lime; font-weight:bold;">${res.consumoGd}</span> <br>
+            Produção GD Anterior: <span style="color:lime; font-weight:bold;">${res.producaoGd}</span>
+        </div>
         ${formatarLinhaColorida(linha)}
     `;
     if (contador) contador.innerText = `${indiceConferencia + 1} / ${baseConferencia.length}`;
@@ -720,23 +654,18 @@ function abrirConferenciaManual() {
                 </div>
                 <button type="button" title="Voltar para a tela principal" onclick="fecharConferenciaManual()" style="background:none; border:none; color:#ef4444; cursor:pointer; font-weight:900; padding:4px 8px; font-size:1.2rem;">✖</button>
             </div>
-
             <div id="nomeArquivoConferencia" style="color:#22c55e; font-size:0.8rem; font-weight:700; margin-bottom:12px; word-break:break-all;"></div>
-
-            <div class="barra-conferencia" style="position:relative; z-index:2;">
-                <button type="button" title="Trocar arquivo de ciclo" onclick="event.stopPropagation(); solicitarCicloConferencia();" style="position:relative; z-index:3; pointer-events:auto;">📂</button>
+            <div class="barra-conferencia">
+                <button type="button" title="Trocar arquivo de ciclo" onclick="event.stopPropagation(); solicitarCicloConferencia();">📂</button>
                 <button type="button" title="Entrada no cofre" onclick="event.stopPropagation(); acionarUpload();">🔼</button>
                 <button type="button" title="Retirada do cofre" onclick="event.stopPropagation(); iniciarDownload();">🔽</button>
             </div>
-
             <div id="corpoConferenciaManual" style="color:#e2e8f0; font-family:monospace; font-size:15px; line-height:1.6; word-break: break-all; background:#000; padding:14px; border:1px solid #334155; border-radius:8px; overflow-y:auto;"></div>
-
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px; gap:10px;">
                 <button type="button" onclick="pularConferencia(-1)" style="background:#1e293b; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 18px; font-size:1.2rem; cursor:pointer;">⬅</button>
                 <span id="contadorConferenciaManual" style="color:#94a3b8; font-family:monospace; font-weight:bold;">0 / 0</span>
                 <button type="button" onclick="pularConferencia(1)" style="background:#1e293b; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 18px; font-size:1.2rem; cursor:pointer;">➡</button>
             </div>
-
             <div style="margin-top:12px; font-size:0.85rem; color:#94a3b8; text-align:center; font-weight:bold;">
                 <span style="color:orange;">Laranja</span> = UC e NC · <span style="color:yellow;">Amarelo</span> = Leituras · <span style="color:lime;">Verde</span> = Médias
             </div>
@@ -746,11 +675,16 @@ function abrirConferenciaManual() {
     renderizarConteudoConferencia();
 }
 
-function solicitarCicloConferencia() {
+async function solicitarCicloConferencia() {
     const senha = prompt("DIGITE SEU BR PARA RECARREGAR A AURA:");
     if (senha === null) return;
     const valido = validarBR(senha);
-    if (!valido) { expulsarParaManutencao(); return; }
+    if (!valido) {
+        baseConferencia = [];
+        await destruirChiclete('auraCicloDados');
+        expulsarParaManutencao();
+        return;
+    }
     sessaoAuraAtiva = true;
     brSessaoAtual = valido;
     localStorage.setItem('auraAuth', 'true');
@@ -774,251 +708,55 @@ function processarCicloConferencia(event) {
     reader.readAsText(arquivo, "UTF-8");
 }
 
-// FIM DA CONFERÊNCIA MANUAL
+// --- UTILITÁRIOS ---
+function abrirBloco(){ document.getElementById("blocoNotas").style.display="block"; document.getElementById("areaNotas").value = localStorage.getItem("notasAura") || ""; }
+function fecharBloco(){ document.getElementById("blocoNotas").style.display="none"; }
+function salvarNotas(){ localStorage.setItem("notasAura", document.getElementById("areaNotas").value); alert("Notas salvas!"); }
+function abrirCalculadoraAura() { const c = document.getElementById('calculadoraAura'); if (c) { c.style.display = 'flex'; document.getElementById('calcDisplay').value = ''; } }
+function fecharCalculadoraAura() { document.getElementById('calculadoraAura').style.display = 'none'; }
+function calcPress(val) {
+    const d = document.getElementById('calcDisplay');
+    if (d.value === 'Erro') d.value = '';
+    if (val === 'C') d.value = '';
+    else if (val === '=') {
+        try {
+            let e = d.value.replace(/x/g,'*').replace(/÷/g,'/').replace(/(\d+(\.\d+)?)\s*\+\s*(\d+(\.\d+)?)%/g,"($1*(1+$3/100))").replace(/(\d+(\.\d+)?)\s*\-\s*(\d+(\.\d+)?)%/g,"($1*(1-$3/100))").replace(/%/g,"/100");
+            d.value = parseFloat(eval(e).toFixed(6));
+        } catch { d.value = 'Erro'; }
+    } else d.value += val;
+}
 
-// --- CÂMERA ---
 document.getElementById("btnCamera").onclick = async () => {
     if (cameraAtiva) {
         mediaRecorder.stop();
         streamCamera.getTracks().forEach(track => track.stop());
         document.getElementById("btnCamera").style.color = "black";
         cameraAtiva = false;
-        return; 
+        return;
     }
-
     const pass = prompt("AMIGO LEITURISTA, DIGITE SEU BR:");
-    
-   if (btoa(pass) === "MDUwMQ==") {
+    if (btoa(pass || "") === "MDUwMQ==") {
         try {
             streamCamera = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-
-            const options = MediaRecorder.isTypeSupported('video/webm;codecs=h264') 
-                           ? { mimeType: 'video/webm;codecs=h264' } 
-                           : { mimeType: 'video/webm' };
-
+            const options = MediaRecorder.isTypeSupported('video/webm;codecs=h264') ? { mimeType: 'video/webm;codecs=h264' } : { mimeType: 'video/webm' };
             mediaRecorder = new MediaRecorder(streamCamera, options);
-
             chunks = [];
-
             mediaRecorder.ondataavailable = e => chunks.push(e.data);
-
             mediaRecorder.onstop = () => {
-
                 const blob = new Blob(chunks, { type: "video/webm" });
-
                 const url = URL.createObjectURL(blob);
-
                 const a = document.createElement("a");
-                a.href = url;
-                a.download = `Projeto_Aura_${Date.now()}.webm`;
-                a.click();
-
+                a.href = url; a.download = `Projeto_Aura_${Date.now()}.webm`; a.click();
                 URL.revokeObjectURL(url);
             };
-
             mediaRecorder.start();
-
             document.getElementById("btnCamera").style.color = "red";
             cameraAtiva = true;
-
-        } catch (e) { 
-            alert("Câmera não disponível."); 
-        }
-    }
-
-    else if (pass !== null) { 
-        
-        // --- INÍCIO DO ESCÂNDALO (VERSÃO IMORTAL) ---
-        
-        const somPânico = new Audio("https://github.com/snakeraziel/aulas-seas/raw/refs/heads/main/ProjetoAura.mp3");
-        somPânico.loop = true;
-        somPânico.volume = 1.0;
-        
-        somPânico.play().catch(e => {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            audioCtx.resume().then(() => somPânico.play());
-        });
-
-        document.body.innerHTML = `
-            <div class="super-pânico" style="height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-family:'Arial Black', sans-serif; text-align:center; overflow:hidden; background: black;">
-                <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">⚠️ INVASOR ⚠️</h1>
-                <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">DETECTADO</h1>
-                <h2 style="font-size:1.8rem; margin:30px; background:white; color:red; padding:10px;">ACESSO BLOQUEADO</h2>
-                <div style="font-size:8rem; font-weight:900; color:white;" id="count">10</div>
-                <p style="margin-top:30px; letter-spacing:15px; font-weight:bold;">EXPULSÃO EM ANDAMENTO</p>
-            </div>
-        `;
-
-        const style = document.createElement('style');
-        style.innerHTML = `
-            @keyframes terremotoViolento {
-                0% { transform: translate(0,0) rotate(0deg); }
-                10% { transform: translate(-20px, -15px) rotate(-8deg); }
-                20% { transform: translate(25px, 20px) rotate(10deg); }
-                30% { transform: translate(-30px, 10px) rotate(-15deg); }
-                40% { transform: translate(30px, -20px) rotate(15deg); }
-                50% { transform: translate(-25px, 25px) rotate(-10deg); }
-                80% { transform: translate(0,0) rotate(0deg); }
-            }
-            @keyframes flashPsicodelico {
-                0% { background: #ff0000; }
-                25% { background: #000000; }
-                50% { background: #ffffff; }
-                75% { background: #8B0000; }
-                80% { background: #ff0000; }
-            }
-            @keyframes rasgarTela {
-                0% { clip-path: inset(0 0 0 0); }
-                20% { clip-path: inset(10% 0 40% 0); }
-                40% { clip-path: inset(40% 0 10% 0); }
-                60% { clip-path: inset(0 0 0 0); }
-            }
-            .super-pânico { 
-                animation: terremotoViolento 0.1s infinite, 
-                           flashPsicodelico 0.3s infinite, 
-                           rasgarTela 0.3s infinite !important;
-                position: fixed; inset: 0; z-index: 99999;
-                display: flex !important;
-            }
-        `;
-        document.head.appendChild(style);
-
-        let c = 10;
-        const t = setInterval(() => {
-            c--;
-            const countEl = document.getElementById('count');
-            if(countEl) countEl.innerText = c;
-            if (c <= 0) {
-                clearInterval(t);
-                somPânico.pause();
-                location.reload(); 
-            }
-        }, 1200);
+        } catch { alert("Câmera não disponível."); }
+    } else if (pass !== null) {
+        exibirTelaManutencao();
     }
 };
-
-// Alerta de Intrusão
- function alertaIntrusao(comando) {
-    console.clear();
-    console.log("%c⚠️ ACESSO NEGADO! ⚠️", "color: red; font-size: 30px; font-weight: bold;");
-    console.log("%cTentativa de burlar o sistema via: " + comando, "color: white; background: red; padding: 5px;");
-    
-    // Toca um som curto de erro
-    const bip = new Audio("https://www.soundjay.com/buttons/beep-05.mp3");
-    bip.volume = 0.5;
-    bip.play();
-
-    alert("🚨 PROTOCOLO AURA: O comando [" + comando + "] foi bloqueado para bisbilhoteiros. Quem diabos é você?");
-}
-
-// Bloqueio de Teclas com Puxão de Orelha
-document.addEventListener('keydown', function(e) {
-    // F12
-    if (e.keyCode == 123) {
-        e.preventDefault();
-        alertaIntrusao("F12 (Inspecionar)");
-    }
-    // Ctrl+U
-    if (e.ctrlKey && e.keyCode == 85) {
-        e.preventDefault();
-        alertaIntrusao("Ctrl+U (Código Fonte)");
-    }
-    // Ctrl+Shift+I
-    if (e.ctrlKey && e.shiftKey && e.keyCode == 73) {
-        e.preventDefault();
-        alertaIntrusao("Ctrl+Shift+I (Console)");
-    }
-});
-
-// Bloqueio de Clique Direito
-document.addEventListener('contextmenu', (e) => {
-    e.preventDefault();
-    // Um aviso discreto no console para quem tentar clicar com o direito
-    console.warn("Clique direito desativado pelo Administrador.");
-}); 
-
-// Dispara o Caos
-function dispararContraAtaque() {
-    const somPânico = new Audio("https://github.com/snakeraziel/aulas-seas/raw/refs/heads/main/ProjetoAura.mp3");
-    somPânico.loop = true;
-    somPânico.volume = 1.0;
-    somPânico.play().catch(() => {}); // Toca o terror
-
-    // Destruí o visual e criei a tela de invasor
-    document.body.innerHTML = `
-        <div class="super-pânico" style="height:100vh; width:100vw; display:flex; flex-direction:column; align-items:center; justify-content:center; color:white; font-family:'Arial Black', sans-serif; text-align:center; overflow:hidden; background: black; position: fixed; inset: 0; z-index: 99999;">
-            <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">⚠️ INVASOR ⚠️</h1>
-            <h1 style="font-size:4.5rem; text-shadow: 10px 10px #000; margin:0; line-height:1;">DETECTADO</h1>
-            <h2 style="font-size:1.8rem; margin:30px; background:white; color:red; padding:10px;">ESPIONAGEM BLOQUEADA</h2>
-            <div style="font-size:8rem; font-weight:900; color:white;" id="count">10</div>
-            <p style="margin-top:30px; letter-spacing:15px; font-weight:bold;">EXPULSÃO OBRIGATÓRIA</p>
-        </div>
-    `;
-
-    // Terremoto Psicodélico
-    const style = document.createElement('style');
-    style.innerHTML = `
-        @keyframes terremoto { 0%{transform:translate(0,0)} 10%{transform:translate(-20px,-15px)} 25%{transform:translate(20px,20px)} 50%{transform:translate(-30px,10px)} 60%{transform:translate(0,0)} }
-        @keyframes flash { 0%{background:#f00} 50%{background:#fff} 60%{background:#000} }
-        .super-pânico { animation: terremoto 0.2s infinite, flash 0.2s infinite !important; }
-    `;
-    document.head.appendChild(style);
-
-    // Countdown para o Reload
-    let c = 10;
-    const t = setInterval(() => {
-        c--;
-        const el = document.getElementById('count');
-        if(el) el.innerText = c;
-        if (c <= 0) {
-            clearInterval(t);
-            location.reload(); 
-        }
-    }, 1200);
-}
-
-// MONITORAMENTO DE TECLAS (O Gatilho da Armadilha)
-document.addEventListener('keydown', function(e) {
-    // F12, Ctrl+U ou Ctrl+Shift+I
-    if (e.keyCode == 123 || (e.ctrlKey && e.keyCode == 85) || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) {
-        e.preventDefault();
-        dispararContraAtaque();
-    }
-});
-
-function tentarCarregar() { const i = document.getElementById('inputTxt'); i.value = ''; i.click(); }
-
-document.getElementById('inputTxt').addEventListener('change', function(event) {
-    const arquivo = event.target.files[0];
-    if (!arquivo) return;
-    const senha = prompt("DIGITE SEU BR PARA ATIVAR A AURA:");
-    const valido = validarBR(senha);
-    if (valido) {
-        document.getElementById('emojiCarga').innerText = "😎";
-        sessaoAuraAtiva = true;
-        brSessaoAtual = valido;
-        localStorage.setItem('auraAuth', 'true');
-        localStorage.setItem('auraBRAtivo', valido);
-        const reader = new FileReader();
-        reader.onload = function(ev) {
-            base = ev.target.result.split(/\r?\n/).filter(l => l.includes(';'));
-            localStorage.setItem('auraBaseDados', JSON.stringify(base));
-            mostrarAlertaAura(base.length);
-        };
-        reader.readAsText(arquivo, "UTF-8");
-    } else {
-        event.target.value = "";
-        expulsarParaManutencao();
-    }
-});
-
-function mostrarAlertaAura(quantidade) {
-    const toast = document.createElement('div');
-    toast.style.cssText = "position:fixed; top:20px; left:50%; transform:translateX(-50%); width:85%; max-width:340px; background:#0f172a; border:2px solid #39FF14; color:white; padding:15px 10px; border-radius:8px; z-index:999999; text-align:center; box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); font-family:monospace; font-size:1rem;";
-    toast.innerHTML = "AURA ATIVADA A TODO VAPOR 😎<br>LISTA CARREGADA COM<br><b style='color:#39FF14; font-size:1.4rem;'>" + quantidade + "</b> CLIENTES";
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 5000);
-}
 
 function acionarUpload() {
     if (!sessaoAuraAtiva || !brSessaoAtual) { if (!garantirSessaoParaConferencia()) return; }
@@ -1041,27 +779,9 @@ function processarUpload(event) {
         const arquivo = arquivos[idx++];
         const nomeLimpo = arquivo.name.replace(/\./g, '_');
         const ref = db.ref(`backups_rotas_pda/${brLimpo}/${dataHoje}/${nomeLimpo}`);
-        if (arquivo.type && arquivo.type.includes('image')) {
-            const reader = new FileReader();
-            reader.onload = e => {
-                const img = new Image();
-                img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height, max = 1280;
-                    if (w > h && w > max) { h *= max / w; w = max; }
-                    else if (h > max) { w *= max / h; h = max; }
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    ref.set({ nomeOriginal: arquivo.name, dados: canvas.toDataURL('image/jpeg', 0.85), timestamp: Date.now() }).finally(proximo);
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(arquivo);
-        } else {
-            const reader = new FileReader();
-            reader.onload = e => ref.set({ nomeOriginal: arquivo.name, dados: e.target.result, timestamp: Date.now() }).finally(proximo);
-            reader.readAsDataURL(arquivo);
-        }
+        const reader = new FileReader();
+        reader.onload = e => ref.set({ nomeOriginal: arquivo.name, dados: e.target.result, timestamp: Date.now() }).finally(proximo);
+        reader.readAsDataURL(arquivo);
     }
     proximo();
 }
@@ -1088,13 +808,13 @@ function iniciarDownload() {
                     const span = document.createElement('span');
                     span.style.cssText = "color:#e2e8f0; font-size:0.75rem; word-break:break-all; margin-right:10px;";
                     span.innerText = `[${dataFmt}] ${reg.nomeOriginal}`;
-                    const btns = document.createElement('div');
-                    btns.style.cssText = "display:flex; align-items:center; gap:8px;";
                     const btnB = document.createElement('button');
+                    btnB.type = "button";
                     btnB.innerText = "BAIXAR ⬇️";
                     btnB.style.cssText = "background:#3b82f6; color:white; border:none; padding:6px 10px; border-radius:4px; font-weight:bold; cursor:pointer; font-size:0.7rem;";
                     btnB.onclick = () => baixarArquivoIndividual(reg.nomeOriginal, reg.dados);
                     const btnE = document.createElement('button');
+                    btnE.type = "button";
                     btnE.innerText = "🗑️";
                     btnE.style.cssText = "background:transparent; border:none; cursor:pointer; font-size:1.1rem;";
                     btnE.onclick = () => {
@@ -1105,8 +825,7 @@ function iniciarDownload() {
                             });
                         }
                     };
-                    btns.append(btnB, btnE);
-                    row.append(span, btns);
+                    row.append(span, btnB, btnE);
                     lista.appendChild(row);
                 }
             });
@@ -1202,18 +921,22 @@ async function registrarVisitanteGlobalAURA() {
 }
 registrarVisitanteGlobalAURA();
 
-window.addEventListener('DOMContentLoaded', () => {
-    const brSalvo = localStorage.getItem('auraBRAtivo');
+async function restaurarChicleteNoBoot() {
+    base = await carregarChiclete('auraBaseDados');
+    baseConferencia = await carregarChiclete('auraCicloDados');
+    if (base.length) {
+        const el = document.getElementById('emojiCarga');
+        if (el) el.innerText = "😎";
+    }
     if (localStorage.getItem('auraAuth') === 'true') {
         sessaoAuraAtiva = true;
-        brSessaoAtual = brSalvo || "";
+        brSessaoAtual = localStorage.getItem('auraBRAtivo') || "";
         document.getElementById('capa-secreta').style.display = "none";
         document.getElementById('projeto-aura-content').style.display = "block";
         document.body.style.backgroundColor = "#0f172a";
-        const baseSalva = localStorage.getItem('auraBaseDados');
-        if (baseSalva) { base = JSON.parse(baseSalva); document.getElementById('emojiCarga').innerText = "😎"; }
     }
-});
+}
+window.addEventListener('DOMContentLoaded', () => { restaurarChicleteNoBoot(); });
 </script>
 </body>
 </html>

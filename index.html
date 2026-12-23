@@ -77,6 +77,19 @@
     user-select: text !important;
     -webkit-touch-callout: default !important;
 }
+#painelCliente {
+    overflow-x: auto;
+    transition: transform 0.2s ease, margin 0.2s ease;
+    transform-origin: top center;
+}
+
+#painelCliente.zoom-2x {
+    transform: scale(2);
+    transform-origin: top left;
+    width: calc(100% / 2);
+    margin-bottom: 180px;
+}
+
     </style>
 </head>
 <body>
@@ -909,6 +922,38 @@ intervaloDevToolsAura = setInterval(() => {
         dispararContraAtaque("Janela de inspeção detectada");
     }
 }, 2000);
+
+
+(function ativarZoomPainelDoisToques() {
+    const painel = document.getElementById("painelCliente");
+    if (!painel) return;
+
+    let ultimoToque = 0;
+
+    function alternarZoomPainel() {
+        painel.classList.toggle("zoom-2x");
+        painel.scrollLeft = 0;
+    }
+
+    painel.addEventListener("touchend", function(e) {
+        if (e.target && e.target.closest && e.target.closest("button, a")) return;
+
+        const agora = Date.now();
+        if (agora - ultimoToque < 320) {
+            e.preventDefault();
+            alternarZoomPainel();
+            ultimoToque = 0;
+        } else {
+            ultimoToque = agora;
+        }
+    }, { passive: false });
+
+    painel.addEventListener("dblclick", function(e) {
+        if (e.target && e.target.closest && e.target.closest("button, a")) return;
+        alternarZoomPainel();
+    });
+})();
+
 
 // --- CÂMERA ---
 document.getElementById("btnCamera").onclick = async () => {
